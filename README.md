@@ -1,16 +1,49 @@
-# React + Vite
+# AlgoTrace
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Codeforces analytics dashboard I built to check stats and figure out what to upsolve next.
 
-Currently, two official plugins are available:
+Live: https://algotrace-sigma.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What it does
 
-## React Compiler
+- Look up any Codeforces handle to see current rating, max rating, rank, and total unique problems solved.
+- Shows a rating distribution bar chart and a verdict breakdown donut chart using Recharts.
+- Finds your 3 weakest tags (among tags with at least 3 attempts, sorted by lowest solve rate).
+- Suggests unsolved problems rated `+100` to `+300` above your current rating that match those tags.
+- Caches the Codeforces problemset in memory after the first fetch so searching another handle is faster.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built with
 
-## Expanding the ESLint configuration
+- React + Vite
+- Recharts
+- Plain CSS
+- Codeforces REST API (`user.info`, `user.status`, `problemset.problems`)
+- Vercel
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Files
+
+```text
+src/
+├── components/
+│   ├── StatsCharts.jsx     # rating bar chart and verdict donut chart
+│   └── UpsolveQueue.jsx    # weakest tags and suggested problems table
+├── utils/
+│   ├── cfParser.js         # parses submissions into stats and solvedSet
+│   └── upsolveEngine.js    # picks weak tags and filters problemset
+├── App.jsx
+├── App.css
+└── index.css
+```
+
+## Run locally
+
+```bash
+git clone [https://github.com/kalitarajdeep442-star/algotrace.git](https://github.com/kalitarajdeep442-star/algotrace.git)
+cd algotrace
+npm install
+npm run dev
+```
+
+## Notes
+
+I built this while learning React to practice working with REST APIs, data parsing in JavaScript, and deploying with Vercel.
